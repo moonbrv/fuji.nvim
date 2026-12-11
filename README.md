@@ -101,7 +101,7 @@ options and plugin support; only the palette differs.
 | Name   | Description                                                                                   |
 | ------ | --------------------------------------------------------------------------------------------- |
 | `nord` | The original [Nord palette](https://www.nordtheme.com/).                                      |
-| `fuji` | Mount Fuji at dusk: dark teal-slate lake, misty sage sky, snow-capped peak, amber town lights. |
+| `fuji` | Mount Fuji at dusk: cold slate lake, grey-blue mist, snow-capped peak, faint town lights.     |
 
 ```lua
 vim.cmd.colorscheme("fuji")

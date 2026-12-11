@@ -63,33 +63,33 @@ colors.themes = {
     none = "NONE",
   },
 
-  -- Mount Fuji at dusk over a still lake: dark teal-slate shores and water,
-  -- misty sage sky, snow-capped peak and warm amber town lights.
+  -- Mount Fuji at dusk over a still lake: cold slate shores and water,
+  -- grey-blue mist, snow-capped peak and faint, muted town lights.
   fuji = {
     polar_night = {
-      origin = "#1F2627", -- dark lake water
-      bright = "#283132", -- mountain body
-      brighter = "#323C3D", -- far ridge
-      brightest = "#45514F", -- snow shadow
-      light = "#6B7A75", -- overcast sky
+      origin = "#1E2329", -- dark lake water
+      bright = "#262C33", -- mountain body
+      brighter = "#2F363E", -- far ridge
+      brightest = "#424B55", -- snow shadow
+      light = "#6B7785", -- overcast sky
     },
     snow_storm = {
-      origin = "#C9CFCA", -- haze at the horizon
-      brighter = "#DCE1DD", -- lit clouds
-      brightest = "#ECEFEC", -- snow peak
+      origin = "#C8D0D8", -- mist at the horizon
+      brighter = "#D9E0E6", -- lit clouds
+      brightest = "#E8EDF1", -- snow peak
     },
     frost = {
-      polar_water = "#93B1A6", -- sage sky
-      ice = "#8EB5BA", -- cold snow light
-      artic_water = "#7F9CA6", -- distant mountains
-      artic_ocean = "#5E7C86", -- lake depth
+      polar_water = "#9FB6C3", -- grey-blue mist
+      ice = "#A3C0D4", -- cold snow light
+      artic_water = "#8AA2B6", -- distant mountains
+      artic_ocean = "#67809A", -- lake depth
     },
     aurora = {
-      red = "#C46F60", -- light reflection on water
-      orange = "#D99B62", -- town lights
-      yellow = "#E2C48D", -- warm horizon
-      green = "#9EAF8A", -- forested hills
-      purple = "#A897A6", -- dusk clouds
+      red = "#BE7A76", -- light reflection on water
+      orange = "#CF9F7A", -- town lights
+      yellow = "#DCC79E", -- pale horizon
+      green = "#A3B5A0", -- misty forested hills
+      purple = "#A9A3BC", -- dusk clouds
     },
     none = "NONE",
   },
