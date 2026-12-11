@@ -117,22 +117,22 @@ require("fuji").setup({
   terminal_colors = true, -- Configure the colors used when opening a `:terminal` in Neovim
   diff = { mode = "bg" }, -- enables/disables colorful backgrounds when used in diff mode. values : [bg|fg]
   borders = true, -- Enable the border between verticaly split windows visible
-  errors = { mode = "bg" }, -- Display mode for errors and diagnostics
+  errors = { mode = "fg" }, -- Display mode for errors and diagnostics
                             -- values : [bg|fg|none]
   search = { theme = "vim" }, -- theme for highlighting search results
                               -- values : [vim|vscode]
   styles = {
     -- Style to be applied to different syntax groups
     -- Value is any valid attr-list value for `:help nvim_set_hl`
-    comments = { italic = true },
-    keywords = {},
-    functions = {},
-    variables = {},
+    comments = { italic = false },
+    keywords = { italic = false, bold = false },
+    functions = { italic = false, bold = false },
+    variables = { italic = false, bold = false },
 
     -- To customize lualine/bufferline
     bufferline = {
-      current = {},
-      modified = { italic = true },
+      current = { italic = false, bold = false },
+      modified = { italic = false },
     },
 
     lualine_bold = false, -- When `true`, section headers in the lualine theme will be bold

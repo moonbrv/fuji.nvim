@@ -6,19 +6,19 @@ local defaults = {
   diff = { mode = "bg" }, -- [bg|fg]
   search = { theme = "vim" }, -- [vim|vscode]
   borders = true,
-  errors = { mode = "bg" }, -- [bg|fg|none]
+  errors = { mode = "fg" }, -- [bg|fg|none]
   -- Value is any valid attr-list value for `:help nvim_set_hl`
   styles = {
-    comments = { italic = true },
-    keywords = {},
-    functions = {},
-    variables = {},
+    comments = { italic = false },
+    keywords = { italic = false, bold = false },
+    functions = { italic = false, bold = false },
+    variables = { italic = false, bold = false },
     errors = {},
 
     -- To customize lualine/bufferline
     bufferline = {
-      current = {},
-      modified = { italic = true },
+      current = { italic = false, bold = false },
+      modified = { italic = false },
     },
   },
   colorblind = {
