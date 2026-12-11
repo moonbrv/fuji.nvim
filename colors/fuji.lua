@@ -1,1 +1,1 @@
-require("nord").load(nil, "fuji")
+require("fuji").load()

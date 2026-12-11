@@ -1,15 +1,24 @@
-# 🖌️ nord.nvim
+# 🗻 fuji.nvim
 
-Neovim theme using the [Nord palette](https://www.nordtheme.com/) that tries to
-be as close as possible to the [official vim theme](https://github.com/arcticicestudio/nord-vim/)
-and [the official vscode theme](https://github.com/arcticicestudio/nord-visual-studio-code).
+A misty, grey-blue Neovim colorscheme inspired by Mount Fuji at dusk: cold slate
+lake, grey-blue mist, a snow-capped peak and faint town lights.
 
-> "Arctic, north-bluish clean and elegant" - arcticicestudio
+fuji.nvim is based on [gbprod/nord.nvim](https://github.com/gbprod/nord.nvim),
+a Neovim theme using the [Nord palette](https://www.nordtheme.com/). It keeps all
+of its highlight groups, options and plugin integrations, and replaces the Nord
+palette with colors taken from a photo of Mount Fuji.
 
-![2022-12-01-142011_1277x703_scrot](https://user-images.githubusercontent.com/3751019/205092735-ced8ba05-d15d-4751-9a88-17cefef5ec52.png)
-![2022-12-01-142157_1270x700_scrot](https://user-images.githubusercontent.com/3751019/205092727-a266d2c8-35fd-4272-b90f-c1f063591e58.png)
-![2022-12-01-142111_1276x700_scrot](https://user-images.githubusercontent.com/3751019/205092730-9874369f-d045-47c6-8b07-5371cf344223.png)
-![2022-12-01-142044_1265x634_scrot](https://user-images.githubusercontent.com/3751019/205092733-3aebea83-c5a8-4e96-ab2e-a4646cc9e3ea.png)
+![fuji.nvim screenshot](assets/screenshot.png)
+
+### Palette
+
+| Role                         | Colors                                            |
+| ---------------------------- | ------------------------------------------------- |
+| Background                   | `#1E2329` `#262C33` `#2F363E` `#424B55`           |
+| Comments                     | `#6B7785`                                         |
+| Foreground                   | `#C8D0D8` `#D9E0E6` `#E8EDF1`                     |
+| Mist (cool accents)          | `#9FB6C3` `#A3C0D4` `#8AA2B6` `#67809A`           |
+| Red, orange, yellow, green, purple | `#BE7A76` `#CF9F7A` `#DCC79E` `#A3B5A0` `#A9A3BC` |
 
 ## ✨ Features
 
@@ -65,16 +74,16 @@ Install the theme with your preferred package manager:
 ```lua
 require("lazy").setup({
   {
-    "gbprod/nord.nvim",
+    "moonbrv/fuji.nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      require("nord").setup({})
-      vim.cmd.colorscheme("nord")
+      require("fuji").setup({})
+      vim.cmd.colorscheme("fuji")
     end,
   },
   install = {
-    colorscheme = { "nord" },
+    colorscheme = { "fuji" },
   },
 });
 ```
@@ -85,41 +94,23 @@ Enable the colorscheme:
 
 ```vim
 " Vim Script
-colorscheme nord
+colorscheme fuji
 ```
 
 ```lua
 -- Lua
-vim.cmd.colorscheme("nord")
-```
-
-### 🗻 Themes
-
-This package provides two colorschemes. Both share the same highlight groups,
-options and plugin support; only the palette differs.
-
-| Name   | Description                                                                                   |
-| ------ | --------------------------------------------------------------------------------------------- |
-| `nord` | The original [Nord palette](https://www.nordtheme.com/).                                      |
-| `fuji` | Mount Fuji at dusk: cold slate lake, grey-blue mist, snow-capped peak, faint town lights.     |
-
-```lua
 vim.cmd.colorscheme("fuji")
 ```
-
-`setup` options (including `on_colors` and `on_highlights`) apply to both
-themes. A lualine theme is also available for each: `theme = "nord"` or
-`theme = "fuji"` (or `"auto"`).
 
 ## ⚙️ Configuration
 
 > ❗️ configuration needs to be set **BEFORE** loading the color scheme with
-> `colorscheme nord`
+> `colorscheme fuji`
 
-Nord.nvim will use the default options, unless you call `setup`.
+fuji.nvim will use the default options, unless you call `setup`.
 
 ```lua
-require("nord").setup({
+require("fuji").setup({
   -- your configuration comes here
   -- or leave it empty to use the default settings
   transparent = false, -- Enable this to disable setting the background color
@@ -161,12 +152,12 @@ require("nord").setup({
   },
 
   -- Override the default colors
-  ---@param colors Nord.Palette
+  ---@param colors Fuji.Palette
   on_colors = function(colors) end,
 
   --- You can override specific highlights to use other groups or a hex color
   --- function will be called with all highlights and the colorScheme table
-  ---@param colors Nord.Palette
+  ---@param colors Fuji.Palette
   on_highlights = function(highlights, colors) end,
 })
 ```
@@ -175,14 +166,14 @@ require("nord").setup({
 
 <details>
 <summary><b>nvim-lualine/lualine.nvim</b></summary>
-To enable the `nord` theme for `Lualine`, simply specify it in your
+To enable the `fuji` theme for `Lualine`, simply specify it in your
 lualine settings:
 
 ```lua
 require('lualine').setup {
   options = {
     -- ... your lualine config
-    theme = 'nord'
+    theme = 'fuji'
     -- ... your lualine config
   }
 }
@@ -192,13 +183,13 @@ require('lualine').setup {
 
 <details>
 <summary><b>dnlhc/glance.nvim</b></summary>
-Nord provide default options for `glance.nvim` to have a better integration:
+fuji.nvim provides default options for `glance.nvim` to have a better integration:
 
 ```lua
 require("lazy").setup({
     {
       "dnlhc/glance.nvim",
-      opts = require("nord.plugins.glance").make_opts({
+      opts = require("fuji.plugins.glance").make_opts({
         folds = {
           folded = false,
         },
@@ -219,7 +210,7 @@ require("bufferline").setup({
     options = {
         separator_style = "thin",
     },
-    highlights = require("nord.plugins.bufferline").akinsho(),
+    highlights = require("fuji.plugins.bufferline").akinsho(),
 })
 ```
 
@@ -227,11 +218,11 @@ require("bufferline").setup({
 
 <details>
 <summary>akinsho/toggleterm.nvim</summary>
-Nord provide default options for `toggleterm.nvim` to have a better integration:
+fuji.nvim provides default options for `toggleterm.nvim` to have a better integration:
 
 ```lua
 require("toggleterm").setup(
-    require("nord.plugins.toggleterm").make_opts({
+    require("fuji.plugins.toggleterm").make_opts({
       -- your custom options
     })
 )
@@ -240,6 +231,14 @@ require("toggleterm").setup(
 </details>
 
 ## 🎉 Credits
+
+- [gbprod/nord.nvim](https://github.com/gbprod/nord.nvim): The original
+  colorscheme this theme is based on. All highlight groups, options and plugin
+  integrations come from it.
+- [Photo by Clay Banks on Unsplash](https://unsplash.com/photos/u27Rrbs9Dwc):
+  The Mount Fuji photo the palette was sampled from.
+
+Credits from the original nord.nvim:
 
 - [shaunsingh/nord.nvim](https://github.com/shaunsingh/nord.nvim): pretty good
   Nord theme for Neovim but too far from original and requires too much

@@ -1,1 +1,1 @@
-return require("nord.lualine").theme("fuji")
+return require("fuji.lualine").theme()
