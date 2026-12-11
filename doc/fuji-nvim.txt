@@ -1,0 +1,284 @@
+*fuji-nvim.txt*                         Misty grey-blue colorscheme for Neovim
+                              For NVIM v0.8.0    Last change: 2026 December 11
+
+==============================================================================
+Table of Contents                                *fuji-nvim-table-of-contents*
+
+1. 🗻 fuji.nvim                                   |fuji-nvim-🗻-fuji.nvim|
+  - ✨ Features                       |fuji-nvim-🗻-fuji.nvim-✨-features|
+  - ⚡️ Requirements         |fuji-nvim-🗻-fuji.nvim-⚡️-requirements|
+  - 📦 Installation             |fuji-nvim-🗻-fuji.nvim-📦-installation|
+  - 🚀 Usage                           |fuji-nvim-🗻-fuji.nvim-🚀-usage|
+  - ⚙️ Configuration       |fuji-nvim-🗻-fuji.nvim-⚙️-configuration|
+  - 🤝 Integrations             |fuji-nvim-🗻-fuji.nvim-🤝-integrations|
+  - 🎉 Credits                       |fuji-nvim-🗻-fuji.nvim-🎉-credits|
+2. Links                                                     |fuji-nvim-links|
+
+==============================================================================
+1. 🗻 fuji.nvim                                   *fuji-nvim-🗻-fuji.nvim*
+
+A misty, grey-blue Neovim colorscheme inspired by Mount Fuji at dusk: cold
+slate lake, grey-blue mist, a snow-capped peak and faint town lights.
+
+fuji.nvim is based on gbprod/nord.nvim <https://github.com/gbprod/nord.nvim>, a
+Neovim theme using the Nord palette <https://www.nordtheme.com/>. It keeps all
+of its highlight groups, options and plugin integrations, and replaces the Nord
+palette with colors taken from a photo of Mount Fuji.
+
+
+PALETTE ~
+
+  -----------------------------------------------------------------------
+  Role                      Colors
+  ------------------------- ---------------------------------------------
+  Background                #1E2329 #262C33 #2F363E #424B55
+
+  Comments                  #6B7785
+
+  Foreground                #C8D0D8 #D9E0E6 #E8EDF1
+
+  Mist (cool accents)       #9FB6C3 #A3C0D4 #8AA2B6 #67809A
+
+  Red, orange, yellow,      #BE7A76 #CF9F7A #DCC79E #A3B5A0 #A9A3BC
+  green, purple
+  -----------------------------------------------------------------------
+
+✨ FEATURES                           *fuji-nvim-🗻-fuji.nvim-✨-features*
+
+- supports TreeSitter and LSP
+- vim terminal colors
+- **lualine** theme
+
+
+PLUGIN SUPPORT ~
+
+- TreeSitter <https://github.com/nvim-treesitter/nvim-treesitter>
+- |LSP Diagnostics|
+- LSP Trouble <https://github.com/folke/lsp-trouble.nvim>
+- Git Graph <https://github.com/isakbm/gitgraph.nvim>
+- Git Signs <https://github.com/lewis6991/gitsigns.nvim>
+- Git Gutter <https://github.com/airblade/vim-gitgutter>
+- Telescope <https://github.com/nvim-telescope/telescope.nvim>
+- NvimTree <https://github.com/kyazdani42/nvim-tree.lua>
+- NeoTree <https://github.com/nvim-neo-tree/neo-tree.nvim>
+- WhichKey <https://github.com/liuchengxu/vim-which-key>
+- Lualine <https://github.com/hoob3rt/lualine.nvim>
+- Leap <https://github.com/ggandor/leap.nvim>
+- Barbar <https://github.com/romgrk/barbar.nvim>
+- Bufferline <https://github.com/akinsho/bufferline.nvim>
+- Cmp <https://github.com/hrsh7th/nvim-cmp/>
+- Navic <https://github.com/SmiteshP/nvim-navic>
+- Aerial <https://github.com/stevearc/aerial.nvim>
+- Notify <https://github.com/rcarriga/nvim-notify>
+- RainbowDelimiter <https://github.com/HiPhish/rainbow-delimiters.nvim>
+- Neogit <https://github.com/NeogitOrg/neogit>
+- highlight-undo.nvim <https://github.com/tzachar/highlight-undo.nvim>
+- Illuminate <https://github.com/RRethy/vim-illuminate>
+- Codeium <https://github.com/Exafunction/codeium.vim>
+- Flash.nvim <https://github.com/folke/flash.nvim>
+- Glance <https://github.com/dnlhc/glance.nvim>
+- Markview <https://github.com/OXY2DEV/markview.nvim>
+- Toggleterm <https://github.com/akinsho/toggleterm.nvim>
+- Blink.cmp <https://github.com/saghen/blink.cmp>
+- fzf-lua <https://github.com/ibhagwan/fzf-lua>
+
+Your preferred plugin is missing ? Open an issue or, even better, open a pull
+request 😉.
+
+
+⚡️ REQUIREMENTS             *fuji-nvim-🗻-fuji.nvim-⚡️-requirements*
+
+- Neovim >= 0.8.0
+
+
+📦 INSTALLATION                 *fuji-nvim-🗻-fuji.nvim-📦-installation*
+
+Install the theme with your preferred package manager:
+
+lazy <https://github.com/folke/lazy.nvim>
+
+>lua
+    require("lazy").setup({
+      {
+        "moonbrv/fuji.nvim",
+        lazy = false,
+        priority = 1000,
+        config = function()
+          require("fuji").setup({})
+          vim.cmd.colorscheme("fuji")
+        end,
+      },
+      install = {
+        colorscheme = { "fuji" },
+      },
+    });
+<
+
+
+🚀 USAGE                               *fuji-nvim-🗻-fuji.nvim-🚀-usage*
+
+Enable the colorscheme:
+
+>vim
+    " Vim Script
+    colorscheme fuji
+<
+
+>lua
+    -- Lua
+    vim.cmd.colorscheme("fuji")
+<
+
+
+⚙️ CONFIGURATION           *fuji-nvim-🗻-fuji.nvim-⚙️-configuration*
+
+
+  ❗️ configuration needs to be set **BEFORE** loading the color scheme with
+  `colorscheme fuji`
+fuji.nvim will use the default options, unless you call `setup`.
+
+>lua
+    require("fuji").setup({
+      -- your configuration comes here
+      -- or leave it empty to use the default settings
+      transparent = false, -- Enable this to disable setting the background color
+      terminal_colors = true, -- Configure the colors used when opening a `:terminal` in Neovim
+      diff = { mode = "bg" }, -- enables/disables colorful backgrounds when used in diff mode. values : [bg|fg]
+      borders = true, -- Enable the border between verticaly split windows visible
+      errors = { mode = "bg" }, -- Display mode for errors and diagnostics
+                                -- values : [bg|fg|none]
+      search = { theme = "vim" }, -- theme for highlighting search results
+                                  -- values : [vim|vscode]
+      styles = {
+        -- Style to be applied to different syntax groups
+        -- Value is any valid attr-list value for `:help nvim_set_hl`
+        comments = { italic = true },
+        keywords = {},
+        functions = {},
+        variables = {},
+
+        -- To customize lualine/bufferline
+        bufferline = {
+          current = {},
+          modified = { italic = true },
+        },
+
+        lualine_bold = false, -- When `true`, section headers in the lualine theme will be bold
+      },
+
+      -- colorblind mode
+      -- see https://github.com/EdenEast/nightfox.nvim#colorblind
+      -- simulation mode has not been implemented yet.
+      colorblind = {
+        enable = false,
+        preserve_background = false,
+        severity = {
+          protan = 0.0,
+          deutan = 0.0,
+          tritan = 0.0,
+        },
+      },
+
+      -- Override the default colors
+      ---@param colors Fuji.Palette
+      on_colors = function(colors) end,
+
+      --- You can override specific highlights to use other groups or a hex color
+      --- function will be called with all highlights and the colorScheme table
+      ---@param colors Fuji.Palette
+      on_highlights = function(highlights, colors) end,
+    })
+<
+
+
+🤝 INTEGRATIONS                 *fuji-nvim-🗻-fuji.nvim-🤝-integrations*
+
+nvim-lualine/lualine.nvim ~
+
+To enable the `fuji` theme for `Lualine`, simply specify it in your lualine
+settings:
+
+>lua
+    require('lualine').setup {
+      options = {
+        -- ... your lualine config
+        theme = 'fuji'
+        -- ... your lualine config
+      }
+    }
+<
+
+dnlhc/glance.nvim ~
+
+fuji.nvim provides default options for `glance.nvim` to have a better
+integration:
+
+>lua
+    require("lazy").setup({
+        {
+          "dnlhc/glance.nvim",
+          opts = require("fuji.plugins.glance").make_opts({
+            folds = {
+              folded = false,
+            },
+          }),
+        }
+      }
+    )
+<
+
+akinsho/bufferline.nvim ~
+
+To use this theme for `bufferline`, add this to your config:
+
+>lua
+    require("bufferline").setup({
+        options = {
+            separator_style = "thin",
+        },
+        highlights = require("fuji.plugins.bufferline").akinsho(),
+    })
+<
+
+akinsho/toggleterm.nvim ~
+
+fuji.nvim provides default options for `toggleterm.nvim` to have a better
+integration:
+
+>lua
+    require("toggleterm").setup(
+        require("fuji.plugins.toggleterm").make_opts({
+          -- your custom options
+        })
+    )
+<
+
+
+🎉 CREDITS                           *fuji-nvim-🗻-fuji.nvim-🎉-credits*
+
+- gbprod/nord.nvim <https://github.com/gbprod/nord.nvim>: The original
+    colorscheme this theme is based on. All highlight groups, options and plugin
+    integrations come from it.
+- Photo by Clay Banks on Unsplash <https://unsplash.com/photos/u27Rrbs9Dwc>:
+    The Mount Fuji photo the palette was sampled from.
+
+Credits from the original nord.nvim:
+
+- shaunsingh/nord.nvim <https://github.com/shaunsingh/nord.nvim>: pretty good
+    Nord theme for Neovim but too far from original and requires too much
+    customisation for me.
+- arcticicestudio/nord-visual-studio-code <https://github.com/arcticicestudio/nord-visual-studio-code>: For color picking
+- arcticicestudio/nord-vim <https://github.com/arcticicestudio/nord-vim>: For
+    his years of good and loyal service.
+- folke/tokyonight.nvim <https://github.com/folke/tokyonight.nvim>: For a lot
+    of code inspiration.
+- EdenEast/nightfox.nvim <https://github.com/EdenEast/nightfox.nvim#colorblind>: For daltonization algorithm
+
+==============================================================================
+2. Links                                                     *fuji-nvim-links*
+
+1. *fuji.nvim screenshot*: assets/screenshot.png
+
+Generated by panvimdoc <https://github.com/kdheepak/panvimdoc>
+
+vim:tw=78:ts=8:noet:ft=help:norl:
