@@ -3,10 +3,17 @@ local utils = require("nord.utils")
 
 local nord = {}
 
-function nord.load(opts)
+---Load a colorscheme from this package.
+---@param opts? table options merged into the current config
+---@param theme? string "nord" (default) or "fuji"
+function nord.load(opts, theme)
+  theme = theme or "nord"
+
   if opts then
     require("nord.config").extend(opts)
   end
+
+  require("nord.colors").use(theme)
 
   vim.o.termguicolors = true
 
@@ -47,7 +54,7 @@ function nord.load(opts)
     require("nord.plugins.render-markdown").highlights()
   )
 
-  vim.g.colors_name = "nord"
+  vim.g.colors_name = theme
 end
 
 nord.setup = config.setup

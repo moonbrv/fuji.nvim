@@ -93,6 +93,24 @@ colorscheme nord
 vim.cmd.colorscheme("nord")
 ```
 
+### 🗻 Themes
+
+This package provides two colorschemes. Both share the same highlight groups,
+options and plugin support; only the palette differs.
+
+| Name   | Description                                                                                   |
+| ------ | --------------------------------------------------------------------------------------------- |
+| `nord` | The original [Nord palette](https://www.nordtheme.com/).                                      |
+| `fuji` | Mount Fuji at dusk: dark teal-slate lake, misty sage sky, snow-capped peak, amber town lights. |
+
+```lua
+vim.cmd.colorscheme("fuji")
+```
+
+`setup` options (including `on_colors` and `on_highlights`) apply to both
+themes. A lualine theme is also available for each: `theme = "nord"` or
+`theme = "fuji"` (or `"auto"`).
+
 ## ⚙️ Configuration
 
 > ❗️ configuration needs to be set **BEFORE** loading the color scheme with
