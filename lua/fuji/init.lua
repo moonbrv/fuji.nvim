@@ -5,12 +5,13 @@ local fuji = {}
 
 ---Load the fuji colorscheme.
 ---@param opts? table options merged into the current config
-function fuji.load(opts)
+---@param variant? Fuji.Variant palette to load, "default" when omitted
+function fuji.load(opts, variant)
   if opts then
     require("fuji.config").extend(opts)
   end
 
-  require("fuji.colors").reset()
+  require("fuji.colors").use(variant or "default")
 
   vim.o.termguicolors = true
 
@@ -51,7 +52,7 @@ function fuji.load(opts)
     require("fuji.plugins.render-markdown").highlights()
   )
 
-  vim.g.colors_name = "fuji"
+  vim.g.colors_name = variant and "fuji-" .. variant or "fuji"
 end
 
 fuji.setup = config.setup

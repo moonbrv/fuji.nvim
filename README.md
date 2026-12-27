@@ -1,7 +1,8 @@
 # 🗻 fuji.nvim
 
 A misty, grey-blue Neovim colorscheme inspired by Mount Fuji at dusk: cold slate
-lake, grey-blue mist, a snow-capped peak and faint town lights.
+lake, grey-blue mist, a snow-capped peak and faint town lights. It also comes in
+brown, green and violet [variants](#variants).
 
 fuji.nvim is based on [gbprod/nord.nvim](https://github.com/gbprod/nord.nvim),
 a Neovim theme using the [Nord palette](https://www.nordtheme.com/). It keeps all
@@ -10,7 +11,25 @@ palette with colors taken from a photo of Mount Fuji.
 
 ![fuji.nvim screenshot](assets/screenshot.png)
 
+### Variants
+
+| Colorscheme     | Description                                                                |
+| --------------- | -------------------------------------------------------------------------- |
+| `fuji`          | The default: cold slate lake, grey-blue mist and a snow-capped peak.       |
+| `fuji-default`  | Same as `fuji`.                                                            |
+| `fuji-earth`    | Brown: volcanic slopes in late summer, cedar bark, dry grass and pale ash. |
+| `fuji-moss`     | Green: the forest at the foot of the mountain, pine needles, moss and fog. |
+| `fuji-wisteria` | Violet: dusk among wisteria, a flower also called _fuji_ in Japanese.      |
+
+![fuji.nvim variants](assets/variants.png)
+
+All variants are dark. They keep the lightness and low saturation of the default
+palette and mostly change its hues.
+
 ### Palette
+
+Colors of the default variant. The other palettes are in
+[`lua/fuji/colors.lua`](lua/fuji/colors.lua).
 
 | Role                         | Colors                                            |
 | ---------------------------- | ------------------------------------------------- |
@@ -95,11 +114,13 @@ Enable the colorscheme:
 ```vim
 " Vim Script
 colorscheme fuji
+" or a variant: colorscheme fuji-earth
 ```
 
 ```lua
 -- Lua
 vim.cmd.colorscheme("fuji")
+-- or a variant: vim.cmd.colorscheme("fuji-earth")
 ```
 
 ## ⚙️ Configuration
@@ -107,7 +128,8 @@ vim.cmd.colorscheme("fuji")
 > ❗️ configuration needs to be set **BEFORE** loading the color scheme with
 > `colorscheme fuji`
 
-fuji.nvim will use the default options, unless you call `setup`.
+fuji.nvim will use the default options, unless you call `setup`. Options,
+including `on_colors` and `on_highlights`, apply to every variant.
 
 ```lua
 require("fuji").setup({
@@ -179,6 +201,9 @@ require('lualine').setup {
 }
 ```
 
+The `fuji` theme follows the active variant. To pin one, use its full name, for
+example `fuji-earth`.
+
 </details>
 
 <details>
@@ -210,7 +235,8 @@ require("bufferline").setup({
     options = {
         separator_style = "thin",
     },
-    highlights = require("fuji.plugins.bufferline").akinsho(),
+    -- pass the function without calling it, so the colors follow the active variant
+    highlights = require("fuji.plugins.bufferline").akinsho,
 })
 ```
 

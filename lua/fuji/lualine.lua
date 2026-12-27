@@ -1,9 +1,13 @@
 local lualine = {}
 
----Build the lualine theme from the active palette.
-function lualine.theme()
-  local c = require("fuji.colors").palette
-  local utils = require("fuji.utils")
+---Build the lualine theme of a variant.
+---The active variant uses the live palette, so user overrides are applied.
+---@param variant? Fuji.Variant follows the active variant when omitted
+function lualine.theme(variant)
+  local colors = require("fuji.colors")
+  local active = variant == nil or variant == colors.variant
+  local c = active and colors.palette or colors.variants[variant]
+  local inactive_bg = active and require("fuji.utils").make_global_bg() or c.polar_night.origin
   local config = require("fuji.config").options.styles
 
   local theme = {}
@@ -31,8 +35,8 @@ function lualine.theme()
   }
 
   theme.inactive = {
-    a = { fg = c.snow_storm.origin, bg = utils.make_global_bg() },
-    b = { fg = c.snow_storm.origin, bg = utils.make_global_bg() },
+    a = { fg = c.snow_storm.origin, bg = inactive_bg },
+    b = { fg = c.snow_storm.origin, bg = inactive_bg },
     c = { fg = c.snow_storm.origin, bg = c.polar_night.bright },
   }
 
